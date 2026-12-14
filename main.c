@@ -2,7 +2,8 @@
 #include <stdlib.h>
 
 int main() {
-    int level, totHealth, total;
+    int level;
+    long long total, totHealth;
     char c='c';
     while (1) {
         do {
@@ -12,33 +13,21 @@ int main() {
                     printf("What's your ultimate level?\n");
                     scanf("%d", &level);
                     printf("What's your target total health?\n");
-                    scanf("%d", &totHealth);
+                    scanf("%lld", &totHealth);
 
-                    switch (level)
-                    {
+                    // patch 26.14
+                    switch (level) {
                     case 1:
-                        if(totHealth<=150){
-                            printf("The optimal ultimate damage is %d\n", totHealth);
-                        }else{
-                        total = ((totHealth + 600) / 5);
-                        printf("The optimal ultimate damage is %d\n", total);
-                        }
+                        total = (12500LL + 25LL * totHealth) / 125;
+                        printf("Kill threshold: %lld HP\n", total);
                         break;
                     case 2:
-                        if(totHealth<=300){
-                            printf("The optimal ultimate damage is %d\n", totHealth);
-                        }else{
-                        total = ((totHealth + 1000) * 3 / 13);
-                        printf("The optimal ultimate damage is %d\n", total);
-                        }
+                        total = (20000LL + 30LL * totHealth) / 130;
+                        printf("Kill threshold: %lld HP\n", total);
                         break;
                     case 3:
-                        if(totHealth<=450){
-                            printf("The optimal ultimate damage is %d\n", totHealth);
-                        }else{
-                        total = ((totHealth + 9000 / 7) * 7 / 27);
-                        printf("The optimal ultimate damage is %d\n", total);
-                        }
+                        total = (27500LL + 35LL * totHealth) / 135;
+                        printf("Kill threshold: %lld HP\n", total);
                         break;
                     default:
                         printf("Ultimate level not valid\n");
